@@ -262,7 +262,8 @@ Item {
         {
             // click rect
             map.center = preMapRect.topLeft
-            verify(LocationTestHelper.waitForPolished(map))
+            tryCompare(map, "center", preMapRect.topLeft)
+
             var point = map.fromCoordinate(preMapRect.topLeft)
             mouseClick(map, point.x + 5, point.y + 5)
             tryCompare(preMapRectClicked, "count", 1)
