@@ -20,11 +20,6 @@
 #include <QtQuick/private/qquickitem_p.h>
 #include <cmath>
 
-#ifndef M_PI
-#define M_PI 3.141592653589793238463
-#endif
-
-
 QT_BEGIN_NAMESPACE
 
 static qreal sanitizeBearing(qreal bearing)
