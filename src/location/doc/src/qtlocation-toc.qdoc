@@ -9,9 +9,12 @@
     in the Qt Location module.
 
     \list
-    \li \l {Maps and Navigation (C++)}
+    \li \l {Qt Location C++ API}{C++ API}
+        \list
+            \li \l {Maps and Navigation (C++)}
+            \li \l {Places (C++)}
+        \endlist
     \li \l {Maps and Navigation (QML)}
-    \li \l {Places (C++)}
     \li \l {QML Places API}{Places (QML)}
     \li \l {Places Backend}
     \li \l {QML Maps}{Maps}
