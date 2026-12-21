@@ -5,9 +5,7 @@ project(places_map LANGUAGES CXX)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
-set(CMAKE_AUTOUIC ON)
 
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
   set(INSTALL_EXAMPLESDIR "examples")
@@ -16,6 +14,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/location/places_map")
 
 find_package(Qt6 COMPONENTS Core)
+
+qt_standard_project_setup()
 find_package(Qt6 COMPONENTS Gui)
 find_package(Qt6 COMPONENTS Quick)
 find_package(Qt6 COMPONENTS Qml)
@@ -25,13 +25,13 @@ find_package(Qt6 COMPONENTS Location)
 qt_add_executable(places_map WIN32 MACOSX_BUNDLE
     main.cpp
 )
-target_link_libraries(places_map PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Location
-    Qt::Positioning
-    Qt::Qml
-    Qt::Quick
+target_link_libraries(places_map PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Location
+    Qt6::Positioning
+    Qt6::Qml
+    Qt6::Quick
 )
 
 
@@ -43,7 +43,7 @@ set(places_map_resource_files
     "PlacesMap.qml"
 )
 
-qt6_add_resources(places_map "places_map"
+qt_add_resources(places_map "places_map"
     PREFIX
         "/"
     FILES

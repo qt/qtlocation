@@ -5,9 +5,7 @@ project(minimal_map LANGUAGES CXX)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
-set(CMAKE_AUTOUIC ON)
 
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
   set(INSTALL_EXAMPLESDIR "examples")
@@ -16,6 +14,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/location/minimal_map")
 
 find_package(Qt6 COMPONENTS Core)
+
+qt_standard_project_setup()
 find_package(Qt6 COMPONENTS Gui)
 find_package(Qt6 COMPONENTS Location)
 find_package(Qt6 COMPONENTS Qml)
@@ -23,11 +23,11 @@ find_package(Qt6 COMPONENTS Qml)
 qt_add_executable(minimal_map WIN32 MACOSX_BUNDLE
     main.cpp
 )
-target_link_libraries(minimal_map PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Location
-    Qt::Qml
+target_link_libraries(minimal_map PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Location
+    Qt6::Qml
 )
 
 
@@ -36,7 +36,7 @@ set(qml_resource_files
     "main.qml"
 )
 
-qt6_add_resources(minimal_map "qml"
+qt_add_resources(minimal_map "qml"
     PREFIX
         "/"
     FILES

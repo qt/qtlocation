@@ -5,9 +5,7 @@ project(qml_location_places LANGUAGES CXX)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
-set(CMAKE_AUTOUIC ON)
 
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
   set(INSTALL_EXAMPLESDIR "examples")
@@ -16,6 +14,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/location/places")
 
 find_package(Qt6 COMPONENTS Core)
+
+qt_standard_project_setup()
 find_package(Qt6 COMPONENTS Gui)
 find_package(Qt6 COMPONENTS Qml)
 find_package(Qt6 COMPONENTS Quick)
@@ -25,13 +25,13 @@ find_package(Qt6 COMPONENTS Location)
 qt_add_executable(qml_location_places WIN32 MACOSX_BUNDLE
     main.cpp
 )
-target_link_libraries(qml_location_places PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Location
-    Qt::Positioning
-    Qt::Qml
-    Qt::Quick
+target_link_libraries(qml_location_places PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Location
+    Qt6::Positioning
+    Qt6::Qml
+    Qt6::Quick
 )
 
 
@@ -77,7 +77,7 @@ set(places_resource_files
     "views/SuggestionView.qml"
 )
 
-qt6_add_resources(qml_location_places "places"
+qt_add_resources(qml_location_places "places"
     PREFIX
         "/"
     FILES
