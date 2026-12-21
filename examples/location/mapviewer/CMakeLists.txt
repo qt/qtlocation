@@ -19,14 +19,14 @@ qt_add_executable(qml_location_mapviewer WIN32 MACOSX_BUNDLE
     main.cpp
 )
 
-target_link_libraries(qml_location_mapviewer PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Location
-    Qt::Network
-    Qt::Positioning
-    Qt::Qml
-    Qt::Quick
+target_link_libraries(qml_location_mapviewer PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Location
+    Qt6::Network
+    Qt6::Positioning
+    Qt6::Qml
+    Qt6::Quick
 )
 
 qt_add_qml_module(qml_location_mapviewer
@@ -66,8 +66,8 @@ qt_add_qml_module(qml_location_mapviewer
     )
 
 if(QT_FEATURE_geoservices_maplibregl)
-    target_link_libraries(qml_location_mapviewer PUBLIC
-        Qt::Sql
+    target_link_libraries(qml_location_mapviewer PRIVATE
+        Qt6::Sql
     )
 endif()
 
