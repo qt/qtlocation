@@ -3,8 +3,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(qml_location_mapviewer LANGUAGES CXX)
 
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
   set(INSTALL_EXAMPLESDIR "examples")
 endif()
