@@ -11,12 +11,9 @@ endif()
 
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/location/minimal_map")
 
-find_package(Qt6 COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Location Qml)
 
 qt_standard_project_setup()
-find_package(Qt6 COMPONENTS Gui)
-find_package(Qt6 COMPONENTS Location)
-find_package(Qt6 COMPONENTS Qml)
 
 qt_add_executable(minimal_map WIN32 MACOSX_BUNDLE
     main.cpp

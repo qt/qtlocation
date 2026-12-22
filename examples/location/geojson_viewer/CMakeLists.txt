@@ -11,15 +11,9 @@ endif()
 
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/location/geojsonviewer")
 
-find_package(Qt6 COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Network Quick Positioning Location)
 
 qt_standard_project_setup()
-find_package(Qt6 COMPONENTS Gui)
-find_package(Qt6 COMPONENTS Qml)
-find_package(Qt6 COMPONENTS Network)
-find_package(Qt6 COMPONENTS Quick)
-find_package(Qt6 COMPONENTS Positioning)
-find_package(Qt6 COMPONENTS Location)
 
 qt_add_executable(qml_location_geojsonviewer WIN32 MACOSX_BUNDLE
     main.cpp

@@ -11,14 +11,9 @@ endif()
 
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/location/places")
 
-find_package(Qt6 COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick Positioning Location)
 
 qt_standard_project_setup()
-find_package(Qt6 COMPONENTS Gui)
-find_package(Qt6 COMPONENTS Qml)
-find_package(Qt6 COMPONENTS Quick)
-find_package(Qt6 COMPONENTS Positioning)
-find_package(Qt6 COMPONENTS Location)
 
 qt_add_executable(qml_location_places WIN32 MACOSX_BUNDLE
     main.cpp
