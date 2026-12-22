@@ -3,8 +3,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(minimal_map LANGUAGES CXX)
 
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
-
 set(CMAKE_AUTORCC ON)
 
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
